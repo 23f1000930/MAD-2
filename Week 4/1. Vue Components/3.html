@@ -1,0 +1,27 @@
+<!--DATA FLOW FROM PARENT TO CHILD COMPONENT-->
+<!-- Parent To Child Communication -->
+ 
+<div id="app">
+
+    <!-- static string prop -->
+    <child-comp message="Hello from Parent!"></child-comp>
+
+    <!-- dynamic prop bound to parent data & data coming fron parent or vue instance-->
+    <child-comp :message="parentMsg"></child-comp>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/vue@2/dist/vue.js"></script>
+<script>
+
+    //vue component
+    Vue.component('child-comp', {
+        props: ['message'],
+        template: '<p>Child says: {{ message }}</p>'
+    });
+
+    //vue instance or parent because it can manipulate data inside child component 
+    new Vue({
+        el: '#app',
+        data: { parentMsg: 'Dynamic Hello!' }
+    });
+</script>

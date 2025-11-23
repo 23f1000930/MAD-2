@@ -1,0 +1,30 @@
+<!--SLOTS-->
+
+<div id="app">
+
+    <card-layout>
+        <template v-slot:header>
+            <h4>Custom Header</h4>
+        </template>
+        <p>This is the body content (default slot).</p>
+        <template v-slot:footer>
+            <small>Custom Footer</small>
+        </template>
+    </card-layout>
+    
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/vue@2/dist/vue.js"></script>
+<script>
+
+    Vue.component('card-layout', {
+        template: `
+    <div class="card">
+      <header><slot name="header">Default header</slot></header>
+      <main><slot>Default body</slot></main>
+      <footer><slot name="footer">Default footer</slot></footer>
+    </div>`
+    });
+
+    new Vue({ el: '#app' });
+</script>

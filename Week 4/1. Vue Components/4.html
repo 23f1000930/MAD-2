@@ -1,0 +1,49 @@
+<!--LISTENING TO CHILD COMPONENT OR PROPERTY-->
+<!-- Child-to-Parent Communication (Using Events) -->
+
+<div id="app">
+  <parent-comp></parent-comp>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/vue@2/dist/vue.js"></script>
+<script>
+  // Child component
+  Vue.component('child-button', {
+    template: `
+      <button @click="notifyParent">Click Me (Child)</button>
+    `,
+    methods: {
+      notifyParent() {
+        // emit a custom event named 'child-clicked'
+        // data('Hello from Child!') given to custom event ('child-clicked') when button is clicked
+        this.$emit('child-clicked', 'Hello from Child!');  //"child-clicked" is custom event
+      }
+    }
+  });
+
+  // Parent component
+  Vue.component('parent-comp', {
+    template: `
+      <div>
+        <h3>Parent Component</h3>
+        <child-button @child-clicked="handleMessage"></child-button>
+        <child-button v-on:child-clicked="handleMessage"></child-button>
+        <p>Message: {{ message }}</p>
+      </div>
+    `,//custom event call function "handleMessage" & give data to this function
+    data() {
+      return { message: '' };
+    },
+    methods: {
+      handleMessage(msg) {
+        this.message = msg;
+      }
+    }
+  });
+
+  new Vue({ el: '#app' });
+
+//In conponents:
+//Change some data form parent side to child side ==> use props
+//Change some data form child side to parent side ==> use "this.$emit"  
+</script>

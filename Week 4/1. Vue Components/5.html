@@ -1,0 +1,31 @@
+<!--SLOTS-->
+
+<div id="app">
+
+    <div id="app">
+        <h3>Alert-Box Component</h3>
+        <alert-box>This is an important alert message.</alert-box>
+        <alert-box></alert-box>
+
+        <h3>Submit-Button Component</h3>
+        <submit-button>This is an important alert message.</submit-button>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/vue@2/dist/vue.js"></script>
+<script>
+
+    Vue.component('alert-box', {
+        template: `
+    <div class="alert">
+      <strong>Notice:</strong>
+      <slot>Hi,....</slot>
+    </div>`
+    });
+
+    Vue.component('submit-button', {
+        template: '<button type="submit"><slot>Submit</slot></button>'
+    });
+
+    new Vue({ el: '#app' });
+</script>
